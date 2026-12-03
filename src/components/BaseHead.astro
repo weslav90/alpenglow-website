@@ -2,6 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
+import { GA_MEASUREMENT_ID } from '../consts';
 
 interface Props {
 	title: string;
@@ -63,3 +64,19 @@ const {
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<!-- Google Analytics 4 (gtag.js) -->
+{GA_MEASUREMENT_ID && (
+	<>
+		<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
+		<script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID }}>
+			// define:vars wraps this script in a function, so gtag is set on window explicitly.
+			window.dataLayer = window.dataLayer || [];
+			window.gtag = function () {
+				window.dataLayer.push(arguments);
+			};
+			window.gtag('js', new Date());
+			window.gtag('config', gaId);
+		</script>
+	</>
+)}
