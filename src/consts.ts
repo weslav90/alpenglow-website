@@ -33,3 +33,7 @@ export const STOCKING_HANDOFF_AREA = 'near Powers & N. Carefree in Colorado Spri
 // Checkout Session and its payment. Only customers marked yes should get marketing emails.
 export const MARKETING_OPT_IN_LABEL =
 	'Yes, send me occasional emails about new designs and seasonal offers. Unsubscribe anytime.';
+
+// Google Analytics 4 measurement ID (G-XXXXXXXXXX), from Analytics > Admin > Data streams >
+// the alpenglowcrafts.com web stream. The tag is only added to pages when this is set.
+export const GA_MEASUREMENT_ID = 'G-TVF2TCL6VQ';
