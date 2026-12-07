@@ -1,0 +1,165 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StitchDivider from '../components/StitchDivider.astro';
+import { SITE_TITLE, PICKUP_CITY } from '../consts';
+
+// Update this whenever the policy's wording changes.
+const LAST_UPDATED = 'December 2026';
+const CONTACT_EMAIL = 'orders@alpenglowcrafts.com';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={`Privacy | ${SITE_TITLE}`}
+      description="What information Alpenglow Crafting Company collects through this website, and how it's used."
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <section class="section intro">
+        <span class="eyebrow">Privacy</span>
+        <h1>Your information, in plain words</h1>
+        <p class="lede">
+          We're a small embroidery business in {PICKUP_CITY}. This page explains what this website
+          collects, why, and who helps us run it. We only use your information to make and deliver
+          your order and, if you ask, to send you occasional updates.
+        </p>
+        <p class="updated">Last updated: {LAST_UPDATED}</p>
+      </section>
+
+      <StitchDivider />
+
+      <section class="section policy">
+        <h2>What we collect</h2>
+        <h3>When you request a custom order or quote</h3>
+        <p>
+          The custom order and quote forms ask for your name, your email address, and the details
+          of your project (for example, quantity, fonts, thread colors, and your message). We use
+          this to reply with a quote and to make your order.
+        </p>
+
+        <h3>When you buy from the shop</h3>
+        <p>
+          Your cart is saved in your own browser (using local storage) so it's still there if you
+          come back later. It isn't sent to us until you check out. At checkout we send your items,
+          any personalization you entered (such as a name to embroider), and your email-preference
+          answer to our payment processor, Stripe. You enter your email and payment details on
+          Stripe's secure checkout page. We never see or store your full card number.
+        </p>
+
+        <h3>Email updates (optional)</h3>
+        <p>
+          Our forms and cart have a checkbox for occasional emails about new designs and seasonal
+          offers. It's unchecked unless you tick it, and it never affects your order. We only send
+          marketing emails to people who said yes, and every email has an unsubscribe link.
+        </p>
+
+        <h3>Visiting the site</h3>
+        <p>
+          We use Google Analytics to understand how people find and use the site, such as which
+          pages are visited and roughly where visitors are from. Google Analytics uses cookies and
+          similar technology in your browser to collect this, and the reports we see are about
+          visits in general, not about you by name. You can read
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>,
+          or block Google Analytics with
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google's opt-out browser add-on</a>.
+        </p>
+        <p>
+          Like most websites, our hosting provider also receives basic technical information (such
+          as your IP address and browser type) whenever a page loads, which keeps the site running
+          and secure.
+        </p>
+      </section>
+
+      <StitchDivider />
+
+      <section class="section policy">
+        <h2>Who helps us run the site</h2>
+        <p>We share information only with the services we use to run the business:</p>
+        <ul>
+          <li><strong>Stripe</strong> processes payments.</li>
+          <li><strong>Web3Forms</strong> delivers custom order and quote requests to our inbox.</li>
+          <li><strong>Google Analytics</strong> measures site visits.</li>
+          <li><strong>Google Fonts</strong> supplies the fonts this site uses.</li>
+          <li><strong>Cloudflare</strong> hosts the website.</li>
+          <li>An <strong>email service</strong> sends our email updates to people who opted in.</li>
+        </ul>
+        <p>
+          Each of these handles information under its own privacy policy. We don't sell your
+          personal information, and we don't share it with anyone for their own advertising.
+        </p>
+        <p>
+          The Instagram and Facebook links in our footer take you to those sites. They only apply
+          once you visit them.
+        </p>
+      </section>
+
+      <StitchDivider />
+
+      <section class="section policy">
+        <h2>How long we keep it</h2>
+        <p>
+          We keep order and quote details for as long as we need them to fill your order, answer
+          questions about it, and keep the business and tax records we're required to keep.
+        </p>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li>Unsubscribe from email updates anytime with the link in any email.</li>
+          <li>Clear your cart by removing items, or by clearing your browser's site data.</li>
+          <li>Block or delete cookies in your browser settings, or use Google's opt-out add-on above.</li>
+          <li>
+            Ask us what information we have about you, or ask us to correct or delete it, by emailing
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          </li>
+        </ul>
+
+        <h2>Questions</h2>
+        <p>
+          If you have a question about this page or your information, email us at
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If we change how we handle
+          information, we'll update this page and the date at the top.
+        </p>
+      </section>
+    </main>
+    <Footer />
+
+    <style>
+      .intro {
+        text-align: center;
+      }
+      .intro .lede {
+        max-width: 640px;
+        margin: 0 auto 1rem auto;
+        font-size: 1.15rem;
+        color: var(--peak);
+      }
+      .updated {
+        font-size: 0.85rem;
+        color: var(--peak);
+        margin: 0;
+      }
+      .policy {
+        max-width: 720px;
+      }
+      .policy h2 {
+        margin-top: 0.5rem;
+      }
+      .policy h3 {
+        margin-top: 1.75rem;
+      }
+      .policy ul {
+        padding-left: 1.25rem;
+        margin: 0 0 1em 0;
+      }
+      .policy li {
+        margin-bottom: 0.5em;
+      }
+    </style>
+  </body>
+</html>

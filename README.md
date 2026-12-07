@@ -8,7 +8,8 @@ The website for **Alpenglow Crafting Company** — custom embroidery, built with
 
 - `src/pages/` — site routes: `index.astro` (home), `shop.astro` (ready-made products),
   `about.astro` (our story), `contact.astro` (custom order form), `cart.astro` (shopping cart),
-  `cart/success.astro` (post-checkout confirmation).
+  `cart/success.astro` (post-checkout confirmation), `privacy.astro` (privacy page, linked from
+  the footer; update it when the site adds a form field, script, or outside service).
 - `src/pages/api/create-checkout-session.ts` — server endpoint that creates a Stripe Checkout
   Session from the cart's contents. Runs on-demand on the Cloudflare Worker (`prerender = false`),
   not at build time.
